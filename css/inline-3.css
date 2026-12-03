@@ -1,0 +1,202 @@
+
+
+.shoppy-footer {
+  background: #080d1a;
+  color: #c5cee0;
+  padding: 40px 24px 20px;
+  font-family: inherit;
+  border-top: 1px solid #1a253c;
+}
+
+/* Payment Logos */
+.shoppy-footer .payment-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #1a253c;
+}
+.shoppy-footer .payment-logos img {
+  height: 28px;
+  object-fit: contain;
+  opacity: 0.85;
+}
+
+/* Main Grid Area */
+.shoppy-footer .footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 36px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.shoppy-footer .footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  flex: 1;
+}
+
+.shoppy-footer .footer-column h4 {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+}
+
+.shoppy-footer .footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.shoppy-footer .footer-column li {
+  margin-bottom: 9px;
+}
+
+.shoppy-footer .footer-column a {
+  color: #8b98b5;
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: color 0.2s;
+}
+
+.shoppy-footer .footer-column a:hover {
+  color: #2f6bff;
+}
+
+/* Trustpilot inside the column */
+.footer-trustpilot-box {
+  margin-top: 24px;
+  max-width: 220px; /* Constrains it perfectly to the column width */
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden; /* Prevents awkward overflow clipping */
+  transition: transform 0.2s ease;
+}
+
+.footer-trustpilot-box:hover {
+  transform: translateY(-2px); /* Slight hover effect */
+}
+
+/* App Download Section */
+.shoppy-footer .footer-app {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  min-width: 230px;
+}
+
+.shoppy-footer .footer-app h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.shoppy-footer .footer-app h4 img {
+  height: 22px;
+  width: 22px;
+}
+
+.shoppy-footer .app-rating {
+  font-size: 12px;
+  color: #f59e0b;
+  margin-bottom: 10px;
+}
+
+.shoppy-footer .app-download-link img {
+  height: 42px;
+  display: block;
+}
+
+/* Bottom info & Socials */
+.shoppy-footer .company-info {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 36px;
+  color: #697899;
+}
+
+.shoppy-footer .social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 14px 0;
+}
+
+.shoppy-footer .social-icons a {
+  color: #8b98b5;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.shoppy-footer .social-icons a:hover {
+  color: #2f6bff;
+}
+
+.shoppy-footer .footer-bottom {
+  text-align: center;
+  font-size: 12px;
+  color: #556485;
+  border-top: 1px solid #141d30;
+  padding-top: 18px;
+  margin-top: 14px;
+}
+
+.shoppy-footer .footer-bottom a {
+  color: #697899;
+  text-decoration: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .shoppy-footer .footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .shoppy-footer {
+    padding: 30px 16px 20px;
+  }
+  .shoppy-footer .footer-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+  }
+  .shoppy-footer .footer-columns {
+    grid-template-columns: 1fr;
+    width: 100%;
+    text-align: center;
+    gap: 22px;
+  }
+  .shoppy-footer .footer-trustpilot-box {
+    margin: 12px auto 0;
+  }
+  .shoppy-footer .footer-app {
+    align-items: center;
+    text-align: center;
+  }
+  .shoppy-footer .footer-app h4 {
+    justify-content: center;
+  }
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+  .footer-trustpilot-box {
+    margin: 20px auto 10px auto; /* Centers the widget perfectly on mobile */
+    max-width: 250px; /* Slightly wider on mobile for easier tapping */
+  }
+}

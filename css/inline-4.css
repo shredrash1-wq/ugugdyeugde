@@ -1,0 +1,478 @@
+
+  /* background container */
+  .stage{
+    position:fixed;
+    inset:0;
+    perspective:1200px;
+    overflow:hidden;
+    z-index:-1;               /* stay behind content */
+    pointer-events:none;      /* don’t block scrolling/clicks */
+  }
+
+  .bg-layer{
+    position:absolute; inset:-10%;
+    background:
+      radial-gradient(40% 60% at 10% 10%, rgba(111,169,255,.25), transparent 60%),
+      radial-gradient(45% 55% at 90% 20%, rgba(138,125,255,.25), transparent 60%),
+      radial-gradient(60% 60% at 50% 100%, rgba(64,219,164,.18), transparent 60%),
+      radial-gradient(15% 15% at 70% 60%, rgba(255,93,108,.12), transparent 60%),
+      radial-gradient(12% 12% at 30% 80%, rgba(255,255,255,.04), transparent 60%),
+      linear-gradient(180deg, #0b0b0f 0%, #0c0c16 100%);
+    filter: blur(2px) saturate(120%);
+    transform: translateZ(-400px) scale(1.4);
+    animation: floaty 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes floaty{
+    0%{ transform: translateZ(-400px) translateX(-2%) translateY(-1%) rotate(.2deg) scale(1.4) }
+    100%{ transform: translateZ(-400px) translateX(2%) translateY(1%) rotate(-.2deg) scale(1.4) }
+  }
+
+  /* sparkling dust */
+  .dust{ position:absolute; inset:0; mix-blend-mode:screen; opacity:.7 }
+  .dust span{
+    position:absolute; width:2px; height:2px; border-radius:50%;
+    background:rgba(255,255,255,.45);
+    filter:blur(.5px);
+    animation: twinkle 6s linear infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ transform:translateY(0) scale(1); opacity:.7 }
+    50%{ transform:translateY(-10px) scale(1.2); opacity:1 }
+  }
+
+  /* your page content wrapper */
+  .page-content {
+    position:relative;
+    z-index:1;
+    padding:40px;
+    color:white;
+  }
+  .flash-sale-notif {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  background: #1f2937;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+  cursor: pointer;
+  z-index: 9999;
+  max-width: 340px;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+  font-family: system-ui, sans-serif;
+}
+.flash-sale-notif.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.flash-sale-notif .notif-left img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.flash-sale-notif .notif-info {
+  flex: 1;
+  margin-left: 12px;
+}
+.flash-sale-notif .notif-price {
+  font-size: 14px;
+  font-weight: 600;
+}
+.flash-sale-notif .notif-price .old {
+  font-size: 12px;
+  text-decoration: line-through;
+  opacity: 0.6;
+  margin-left: 6px;
+}
+.flash-sale-notif .notif-discount {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ff4444;
+  text-shadow: 0 0 10px rgba(255,50,50,0.8), 0 0 20px rgba(255,50,50,0.6);
+  margin: 4px 0;
+}
+.flash-sale-notif .notif-stats {
+  font-size: 12px;
+  color: #d1d5db;
+  margin-bottom: 4px;
+}
+.flashnotif-progress {
+  height: 5px;
+  background: #374151;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.flashnotif-progress-bar {
+  height: 100%;
+  background: #f87171;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+.flash-sale-notif .notif-timer {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #facc15;
+  font-weight: 600;
+}
+.flash-sale-notif .notif-extra {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+  font-size: 12px;
+  background: #374151;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.flash-sale-notif .notif-arrow {
+  font-size: 16px;
+  display: inline-block;
+  animation: giggle 1s infinite alternate;
+}
+.notif-price,
+.notif-discount {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+/* Giggle/Bounce Animation */
+@keyframes giggle {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+/* Keep stats + timer on one line, no height growth */
+.flash-sale-notif .notif-stats{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  line-height:1.1;
+  margin-bottom:4px;
+  justify-content: space-between;
+}
+.flash-sale-notif .notif-values {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.flash-sale-notif .notif-sep{ opacity:.6; }
+
+/* Timer inline style */
+.flash-sale-notif .notif-timer-inline {
+  font-size:12px;
+  font-weight:600;
+  color:#facc15;
+  white-space:nowrap;
+}
+
+
+/* Name appears where old timer was */
+.flash-sale-notif .notif-name-line{
+  color: #c5c5c5;
+  font-size:11px;
+  font-weight:450;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  margin-top:4px;   /* subtle spacing from progress bar */
+}
+/* Let the middle column shrink inside the flex row */
+.flash-sale-notif .notif-info { min-width: 0; }
+
+/* Make the name a single line that can be trimmed */
+.flash-sale-notif .notif-name-line{
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis; /* CSS fallback if JS hasn't run yet */
+}
+
+/* Mobile tweak: slightly smaller timer/name if you want */
+@media (max-width:600px){
+  .flash-sale-notif .notif-timer-inline{ font-size:11px; }
+  .flash-sale-notif .notif-name-line{ font-size:12px; }
+}
+
+@media (max-width: 600px) {
+  .flash-sale-notif {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: 65px; /* keep clear space for bottom nav */
+    padding: 8px 10px;
+    border-radius: 8px;
+    max-width: unset; /* use full available width */
+    font-size: 12px;
+    z-index: 1000; /* same or higher than nav */
+  }
+
+  .flash-sale-notif .notif-left img {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+  }
+
+  .flash-sale-notif .notif-info {
+    margin-left: 8px;
+  }
+
+  .flash-sale-notif .notif-price {
+    font-size: 13px;
+  }
+
+  .flash-sale-notif .notif-price .old {
+    font-size: 11px;
+    margin-left: 4px;
+  }
+
+  .flash-sale-notif .notif-discount {
+    font-size: 14px;
+    margin: 2px 0;
+  }
+
+  .flash-sale-notif .notif-stats {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  .flashnotif-progress {
+    height: 4px;
+  }
+
+  .flash-sale-notif .notif-timer {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .flash-sale-notif .notif-extra {
+    font-size: 11px;
+    padding: 2px 6px;
+    margin-left: 6px;
+    border-radius: 4px;
+  }
+
+  .flash-sale-notif .notif-arrow {
+    font-size: 14px;
+  }
+  .flash-sale-notif .notif-name-line{
+  font-size:10px;
+  font-weight:400;
+}
+}
+@media (max-width: 768px) {
+  .campaign-text {
+    font-size: 10px !important;
+  }
+  .campaign-text.small {
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage {
+    display: none;
+  }
+
+  body {
+    background: var(--bg, #0b0b0f);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+.flash-sale-notif {
+  /* --- LAYOUT (Keep existing) --- */
+  position: fixed;
+  bottom: 80px; 
+  left: 20px;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 16px; 
+  cursor: pointer;
+  max-width: 340px;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(1, 0.0, 0.4, 1);
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: radial-gradient(
+    circle at 50% 0%, 
+    rgba(255, 255, 255, 0.08) 0%, 
+    rgba(0, 0, 0, 0.6) 70%
+  );
+  backdrop-filter: blur(6px) url(#heavy-liquid) saturate(150%);
+  -webkit-backdrop-filter: blur(6px) url(#heavy-liquid) saturate(150%);
+  
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(0, 102, 255, 0.15),
+    0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* --- 2. APPLE FIX (iOS/Safari Specific) --- */
+/* Apple devices struggle with SVG filters in backdrop-filter. 
+   This forces a visible "Frosted Glass" look if the Liquid filter fails. */
+@supports (-webkit-touch-callout: none) {
+  .flash-sale-notif {
+    /* Use a darker, more solid glass tint so it's never invisible */
+    background: rgba(15, 22, 35, 0.4); 
+    
+    /* Remove the SVG URL for Safari to prevent transparent glitch */
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
+}
+
+.flash-sale-notif.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Product Image */
+.flash-sale-notif .notif-left img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.flash-sale-notif .notif-info {
+  flex: 1;
+  margin-left: 12px;
+  min-width: 0; /* Allows text truncation */
+}
+
+/* Price Section */
+.flash-sale-notif .notif-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+}
+
+.flash-sale-notif .notif-price .old {
+  font-size: 11px;
+  text-decoration: line-through;
+  color: #9ba4b6;
+  margin-left: 6px;
+}
+
+/* Discount Text (Neon Orange match) */
+.flash-sale-notif .notif-discount {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ff9100;
+  text-shadow: 0 0 10px rgba(255, 100, 0, 0.4);
+  margin-left: 6px;
+}
+
+/* Stats & Timer Row */
+.flash-sale-notif .notif-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.flash-sale-notif .notif-values {
+  display: flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* Timer (Yellow/Gold accent) */
+.flash-sale-notif .notif-timer-inline {
+  font-size: 11px;
+  font-weight: 700;
+  color: #facc15;
+  white-space: nowrap;
+  text-shadow: 0 0 5px rgba(250, 204, 21, 0.3);
+}
+
+/* Progress Bar (Matches Card Gradient) */
+.flashnotif-progress {
+  height: 4px;
+  background: #1e293b;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.flashnotif-progress-bar {
+  height: 100%;
+  /* Same gradient as the cards */
+  background: linear-gradient(90deg, #0066ff 0%, #a3bdff 100%);
+  width: 0%;
+  border-radius: 4px;
+  box-shadow: 0 0 5px #0066ff;
+  transition: width 0.4s ease;
+}
+
+/* Product Name */
+.flash-sale-notif .notif-name-line {
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 6px;
+}
+
+/* Extra / Arrow Badge */
+.flash-sale-notif .notif-extra {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #9ca3af;
+}
+
+.flash-sale-notif .notif-arrow {
+  font-size: 14px;
+  margin-left: 4px;
+  color: #00aeff;
+  display: inline-block;
+  animation: bounceArrow 1s infinite alternate;
+}
+
+@keyframes bounceArrow {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-3px); }
+}
+
+/* Mobile Tweak */
+@media (max-width: 600px) {
+  .flash-sale-notif {
+    left: 10px;
+    right: 10px;
+    bottom: 140px; /* Space for bottom nav */
+    max-width: unset;
+  }
+}
